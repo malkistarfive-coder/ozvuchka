@@ -6,9 +6,9 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Мистер Лис — озвучка книг</title>
-<meta name="description" content="Посчитайте цену озвучки своей книги: загрузите fb2 и сразу увидите объём, долю диалогов и итог.">
+<meta name="description" content="Посчитайте цену озвучки своей книги: загрузите файл в Word, fb2 или epub и сразу увидите объём, долю диалогов и итог.">
 <link rel="icon" href="img/fox.png">
-<link rel="stylesheet" href="css/site.css?v=7">
+<link rel="stylesheet" href="css/site.css?v=8">
 </head>
 <body>
 <header class="hero">
@@ -16,7 +16,7 @@
     <div>
       <p class="kicker">Мистер Лис · озвучка книг</p>
       <h1>Озвучу вашу книгу живым голосом</h1>
-      <p class="lead">Загрузите fb2 и сразу узнаете цену. Файл читается прямо в браузере и никуда не отправляется.</p>
+      <p class="lead">Загрузите книгу в Word, fb2, epub или txt и сразу узнаете цену. Файл читается прямо в браузере и никуда не отправляется.</p>
       <a class="btn" href="#calc">Посчитать цену</a>
     </div>
     <img class="heroFox" id="heroFox" src="img/fox.png" alt="Мистер Лис">
@@ -28,9 +28,9 @@
     <h2>Калькулятор</h2>
     <div class="card calc">
       <label class="drop" id="drop">
-        <input type="file" id="file" accept=".fb2,.zip,application/zip,application/x-fictionbook+xml" hidden>
-        <span class="dropT">Перетащите сюда fb2 или fb2.zip</span>
-        <span class="dropS">или нажмите, чтобы выбрать файл</span>
+        <input type="file" id="file" accept=".fb2,.epub,.docx,.doc,.rtf,.odt,.txt,.html,.htm,.md,.zip" hidden>
+        <span class="dropT">Перетащите сюда файл книги</span>
+        <span class="dropS">или нажмите, чтобы выбрать: Word, fb2, epub, rtf, odt, txt, html или zip</span>
       </label>
       <p class="err" id="err" role="alert"></p>
       <div class="result" id="result" hidden>
@@ -92,6 +92,6 @@
   <span class="links" id="footLinks"></span>
 </footer>
 
-<script type="module" src="js/app.js?v=7"></script>
+<script type="module" src="js/app.js?v=8"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 import { SITE } from "./config.js";
 import { quote } from "./pricing.js";
-import { readBook } from "./fb2.js";
+import { readBook } from "./formats.js?v=8";
 import { renderEstimate } from "./estimate.js";
 
 const $ = s => document.querySelector(s);
@@ -30,7 +30,7 @@ async function handle(file) {
     last = { book, q };
     show();
   } catch (e) {
-    $("#err").textContent = `Не получилось прочитать файл: ${e.message}. Нужен fb2 или fb2.zip.`;
+    $("#err").textContent = `Не получилось прочитать файл: ${e.message}.`;
   } finally {
     drop.classList.remove("busy");
     $("#file").value = "";
