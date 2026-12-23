@@ -14,9 +14,9 @@ let last = null;
 
 // ---- контакты ----
 const contacts = SITE.contacts.filter(c => c.url);
-const linkHtml = contacts.map(c => `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.label)}</a>`).join("");
-$("#links").innerHTML = linkHtml;
-$("#footLinks").innerHTML = linkHtml;
+const links = [...contacts, { label: "Author.Today", url: SITE.profile }];
+for (const a of document.querySelectorAll("[data-link]")) a.href = links.find(l => l.label === a.dataset.link).url;
+$("#footLinks").innerHTML = links.map(c => `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.label)}</a>`).join("");
 
 // ---- калькулятор ----
 async function handle(file) {

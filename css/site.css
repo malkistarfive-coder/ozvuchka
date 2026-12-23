@@ -13,7 +13,7 @@ h2 { font-size: 26px; }
 p { margin: 0 0 12px; }
 a { color: inherit; }
 .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-section { margin-top: 72px; }
+section.wrap { margin-top: 72px; }
 .muted { color: var(--text3); font-size: 15px; }
 
 .hero { background: radial-gradient(900px 480px at 80% 0%, #f4723033, transparent 70%); padding: 56px 0 24px; }
@@ -57,7 +57,10 @@ section { margin-top: 72px; }
 .acts { margin-top: 20px;
    display: flex; gap: 12px; flex-wrap: wrap; }
 
-.contacts { margin-top: 20px; text-align: center; }
+.contacts { margin-top: 32px; text-align: center; }
+.contacts h3 { margin: 0 0 10px; font-size: 22px; }
+.contacts p { margin: 0 0 6px; }
+.contacts a { color: var(--c); font-weight: 600; text-underline-offset: 3px; }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 .contacts[hidden] { display: none; }
 .links { display: inline-flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
