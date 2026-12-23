@@ -39,7 +39,10 @@ async function handle(file) {
 
 function show() {
   const { book, q } = last;
-  $("#rCover").innerHTML = book.cover ? `<img src="${book.cover}" alt="Обложка">` : `<div class="noCover">без обложки</div>`;
+  const cov = document.createElement(book.cover ? "img" : "div");
+  if (book.cover) Object.assign(cov, { src: book.cover, alt: "Обложка" });
+  else Object.assign(cov, { className: "noCover", textContent: "без обложки" });
+  $("#rCover").replaceChildren(cov);
   $("#rTitle").textContent = book.title;
   $("#rAuthor").textContent = book.author || "";
   $("#rRows").innerHTML = [

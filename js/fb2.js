@@ -45,6 +45,13 @@ const kids = (el, name) => [...el.children].filter(c => c.localName === name);
 const text = el => el.textContent.replace(/\s+/g, " ").trim();
 const href = el => { for (const a of el.attributes) if (a.localName === "href") return a.value.replace(/^#/, ""); return null; };
 
+/** Обложка → data-адрес. Файл чужой, поэтому пропускаем только обычные картинки и чистый base64. */
+export function coverUrl(type, data) {
+  const t = (type || "image/jpeg").toLowerCase().replace("image/jpg", "image/jpeg");
+  const d = data.replace(/\s+/g, "");
+  return /^image\/(jpeg|png|gif|webp)$/.test(t) && /^[A-Za-z0-9+/]+=*$/.test(d) ? `data:${t};base64,${d}` : null;
+}
+
 /** Разбор fb2: название, автор, обложка и подсчёт текста как в приложении на ПК. */
 export function parseFb2(xmlText) {
   const doc = new DOMParser().parseFromString(xmlText, "application/xml");
@@ -62,7 +69,7 @@ export function parseFb2(xmlText) {
     const id = img && href(img);
     if (id) {
       const bin = kids(root, "binary").find(x => x.getAttribute("id") === id);
-      if (bin) cover = `data:${bin.getAttribute("content-type") || "image/jpeg"};base64,${bin.textContent.replace(/\s+/g, "")}`;
+      if (bin) cover = coverUrl(bin.getAttribute("content-type"), bin.textContent);
     }
   }
   const sections = [];
