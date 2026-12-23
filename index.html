@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мистер Лис — озвучка книг</title>
+<meta name="description" content="Посчитайте цену озвучки своей книги: загрузите fb2 и сразу увидите объём, долю диалогов и итог.">
+<link rel="icon" href="img/fox.png">
+<link rel="stylesheet" href="css/site.css?v=5">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap heroIn">
+    <div>
+      <p class="kicker">Мистер Лис · озвучка книг</p>
+      <h1>Озвучу вашу книгу живым голосом</h1>
+      <p class="lead">Загрузите fb2 и сразу узнаете цену. Файл читается прямо в браузере и никуда не отправляется.</p>
+      <a class="btn" href="#calc">Посчитать цену</a>
+    </div>
+    <img class="heroFox" id="heroFox" src="img/fox.png" alt="Мистер Лис">
+  </div>
+</header>
+
+<main>
+  <section id="calc" class="wrap">
+    <h2>Калькулятор</h2>
+    <div class="card calc">
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept=".fb2,.zip,application/zip,application/x-fictionbook+xml" hidden>
+        <span class="dropT">Перетащите сюда fb2 или fb2.zip</span>
+        <span class="dropS">или нажмите, чтобы выбрать файл</span>
+      </label>
+      <p class="err" id="err" role="alert"></p>
+      <div class="result" id="result" hidden>
+        <div class="rCover" id="rCover"></div>
+        <div class="rBody">
+          <p class="rTitle" id="rTitle"></p>
+          <p class="rAuthor" id="rAuthor"></p>
+          <dl class="rows" id="rRows"></dl>
+          <p class="total"><span class="totalL">Итого</span><span id="rRub"></span><span class="usd" id="rUsd"></span></p>
+          <div class="acts">
+            <button class="btn" id="save">Скачать смету</button>
+            <button class="btn sec" id="other">Другая книга</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contacts" id="contacts" hidden>
+      <p>Чтобы заказать озвучку, напишите мне и пришлите смету:</p>
+      <div class="links" id="links"></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Озвученные книги и отрывки из них</h2>
+    <div class="books" id="books"></div>
+    <h3 class="othersH">Ещё озвучены</h3>
+    <ul class="others" id="others"></ul>
+    <p><a class="full" id="profile" target="_blank" rel="noopener">Все мои аудиокниги на Author.Today</a></p>
+  </section>
+
+  <section class="wrap two">
+    <div class="card">
+      <h2>Как считается цена</h2>
+      <p><b>2 000 ₽ или $25 за авторский лист.</b> Авторский лист — 40 000 знаков текста с пробелами. Заголовки, сноски и служебные страницы не считаются.</p>
+      <p>Диалоги озвучивать сложнее: у каждого персонажа свой голос. Поэтому цена немного зависит от доли реплик в тексте:</p>
+      <table class="steps">
+        <tr><td>до 20% диалогов</td><td>−10%</td></tr>
+        <tr><td>20–40%</td><td>базовая цена</td></tr>
+        <tr><td>40–55%</td><td>+10%</td></tr>
+        <tr><td>от 55%</td><td>+20%</td></tr>
+      </table>
+      <p class="muted">Итог округляется до 100 ₽ и до $5.</p>
+    </div>
+    <div class="card">
+      <h2>Что входит в цену</h2>
+      <ul class="ticks">
+        <li>Запись всей книги одним голосом с разными интонациями для персонажей</li>
+        <li>Чистка от шумов и монтаж без оговорок</li>
+        <li>Файлы по главам или частям в mp3</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <img src="img/fox.png" alt="">
+  <span>Мистер Лис</span>
+  <span class="links" id="footLinks"></span>
+</footer>
+
+<script type="module" src="js/app.js?v=5"></script>
+</body>
+</html>
