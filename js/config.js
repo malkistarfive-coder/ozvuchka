@@ -3,6 +3,7 @@ export const SITE = {
   name: "Мистер Лис",
   accent: "#f47230",
   rates: { rub_per_al: 2000, usd_per_al: 25 },   // как в приложении на ПК (pricing.json)
+  order: "https://author.today/u/malki",          // сюда пишут заказчики после расчёта; этот же адрес на смете
   contacts: [
     { label: "Бусти", url: "https://boosty.to/malki_home" },
     { label: "YouTube", url: "https://www.youtube.com/@I_Malki_I" },

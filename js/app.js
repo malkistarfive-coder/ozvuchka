@@ -1,4 +1,4 @@
-import { SITE } from "./config.js";
+import { SITE } from "./config.js?v=9";
 import { quote } from "./pricing.js";
 import { readBook } from "./formats.js?v=8";
 import { renderEstimate } from "./estimate.js";
@@ -15,7 +15,7 @@ let last = null;
 // ---- контакты ----
 const contacts = SITE.contacts.filter(c => c.url);
 const links = [...contacts, { label: "Author.Today", url: SITE.profile }];
-for (const a of document.querySelectorAll("[data-link]")) a.href = links.find(l => l.label === a.dataset.link).url;
+for (const a of document.querySelectorAll("[data-link]")) a.href = a.dataset.link === "order" ? SITE.order : links.find(l => l.label === a.dataset.link).url;
 $("#footLinks").innerHTML = links.map(c => `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.label)}</a>`).join("");
 
 // ---- калькулятор ----
@@ -71,7 +71,7 @@ $("#save").onclick = async () => {
   const canvas = await renderEstimate(q, {
     title: book.title, author: book.author, cover: book.cover, color: SITE.accent,
     avatar: "img/fox.png", signature: SITE.name,
-    contact: contacts.map(c => c.url.replace(/^https?:\/\//, "")).join("  ·  "),
+    contact: SITE.order.replace(/^https?:\/\//, ""),
   });
   const a = document.createElement("a");
   a.download = `${book.title.replace(/[\\/:*?"<>|]+/g, "").slice(0, 80)} — смета.png`;
