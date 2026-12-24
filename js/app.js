@@ -1,7 +1,7 @@
-import { SITE } from "./config.js?v=9";
-import { quote } from "./pricing.js";
+import { SITE } from "./config.js?v=10";
+import { quote } from "./pricing.js?v=10";
 import { readBook } from "./formats.js?v=8";
-import { renderEstimate } from "./estimate.js";
+import { renderEstimate } from "./estimate.js?v=10";
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -19,6 +19,8 @@ for (const a of document.querySelectorAll("[data-link]")) a.href = a.dataset.lin
 $("#footLinks").innerHTML = links.map(c => `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.label)}</a>`).join("");
 
 // ---- калькулятор ----
+const price = b => quote(b.chars, b.dialogue, { ...SITE.rates, duo: $("#duo").checked }, b.words);
+
 async function handle(file) {
   const drop = $("#drop");
   $("#err").textContent = "";
@@ -26,8 +28,7 @@ async function handle(file) {
   try {
     const book = await readBook(file);
     if (!book.chars) throw new Error("в книге не нашлось текста");
-    const q = quote(book.chars, book.dialogue, SITE.rates, book.words);
-    last = { book, q };
+    last = { book, q: price(book) };
     show();
   } catch (e) {
     $("#err").textContent = `Не получилось прочитать файл: ${e.message}.`;
@@ -51,14 +52,19 @@ function show() {
     ["Звучание", `≈ ${hm(q.hours)}`],
     ["Ставка", `${num(q.rub_per_al)} ₽ / $${q.usd_per_al} за а. л.`],
   ].map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
-  $("#rRub").textContent = `${num(q.rub)} ₽`;
-  $("#rUsd").textContent = `≈ $${num(q.usd)}`;
+  showTotal();
   $("#drop").hidden = true;
   $("#result").hidden = false;
   $("#contacts").hidden = false;
   $("#contacts").scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
+function showTotal() {
+  $("#rRub").textContent = `${num(last.q.rub)} ₽`;
+  $("#rUsd").textContent = `≈ $${num(last.q.usd)}`;
+}
+
+$("#duo").addEventListener("change", () => { last.q = price(last.book); showTotal(); });
 $("#file").addEventListener("change", e => e.target.files[0] && handle(e.target.files[0]));
 const drop = $("#drop");
 ["dragenter", "dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over"); }));

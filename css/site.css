@@ -50,6 +50,13 @@ section.wrap { margin-top: 72px; }
 .rows { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0 0 18px; }
 .rows dt { color: var(--text3); }
 .rows dd { margin: 0; }
+.opt { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 14px; margin: 0 0 18px;
+  border: 1px solid var(--line); border-radius: 12px; cursor: pointer; }
+.opt:hover, .opt:has(:checked) { border-color: var(--c); }
+.opt input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--c); }
+.opt input:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.opt span { display: flex; flex-wrap: wrap; gap: 0 12px; flex: 1; justify-content: space-between; font-weight: 600; }
+.opt small { font-size: 15px; font-weight: 400; color: var(--text2); }
 .total { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; border-top: 1px solid var(--line); padding-top: 16px; font-variant-numeric: tabular-nums; }
 .totalL { color: var(--text3); width: 100%; font-size: 15px; }
 #rRub { font-size: 52px; font-weight: 700; letter-spacing: -1px; line-height: 1; }

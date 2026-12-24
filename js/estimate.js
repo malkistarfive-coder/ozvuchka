@@ -51,9 +51,11 @@ export async function renderEstimate(q, { title, author = "", cover = null, colo
     ["Ставка", `${num(q.rub_per_al)} ₽ / $${q.usd_per_al} за авторский лист`],
   ];
   if (q.hours) rows.push(["Звучание", `≈ ${Math.floor(q.hours)} ч ${String(Math.round((q.hours % 1) * 60)).padStart(2, "0")} мин чистого голоса`]);
+  if (q.duo) rows.splice(2, 0, ["Голоса", `двухголосая озвучка  ·  +${q.duo}% к цене`]);
+  const step = rows.length > 4 ? 40 : 50;                // пятая строка не должна сдвигать цену вниз
   for (const [k, v] of rows) {
     ctx.fillStyle = "#78787f"; ctx.font = `400 28px ${FONT}`; ctx.fillText(k, x0, y);
-    ctx.fillStyle = "#e6e6ea"; ctx.font = `400 30px ${FONT}`; ctx.fillText(v, x0 + 200, y - 1); y += 50;
+    ctx.fillStyle = "#e6e6ea"; ctx.font = `400 30px ${FONT}`; ctx.fillText(v, x0 + 200, y - 1); y += step;
   }
   y += 18;
   ctx.fillStyle = "#34343a"; ctx.fillRect(x0, y, tw, 2); y += 26;

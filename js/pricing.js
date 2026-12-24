@@ -5,6 +5,7 @@ export const DEFAULTS = {
   rub_per_al: 2000,
   usd_per_al: 25,
   steps: [[20, -10], [40, 0], [55, 10], [101, 20]],   // [доля диалогов «меньше чем», поправка %]
+  duo_pct: 30,                                         // надбавка за двухголосую озвучку, % к итогу
   round_rub: 100,
   round_usd: 5,
   wpm: 155,
@@ -37,9 +38,10 @@ export function quote(chars, dialogue, settings = {}, words = null) {
   const s = { ...DEFAULTS, ...settings };
   const al = chars / s.chars_per_al;
   const adj = adjust(dialogue, s);
-  const k = 1 + adj / 100;
+  const duo = s.duo ? s.duo_pct : 0;
+  const k = (1 + adj / 100) * (1 + duo / 100);
   const q = {
-    chars, al, dialogue, adjust: adj,
+    chars, al, dialogue, adjust: adj, duo,
     rub_base: roundTo(al * s.rub_per_al, s.round_rub),
     rub: roundTo(al * s.rub_per_al * k, s.round_rub),
     usd: roundTo(al * s.usd_per_al * k, s.round_usd),

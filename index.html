@@ -8,7 +8,7 @@
 <title>Мистер Лис — озвучка книг</title>
 <meta name="description" content="Посчитайте цену озвучки своей книги: загрузите файл в Word, fb2 или epub и сразу увидите объём, долю диалогов и итог.">
 <link rel="icon" href="img/fox.png">
-<link rel="stylesheet" href="css/site.css?v=9">
+<link rel="stylesheet" href="css/site.css?v=10">
 </head>
 <body>
 <header class="hero">
@@ -39,7 +39,8 @@
           <p class="rTitle" id="rTitle"></p>
           <p class="rAuthor" id="rAuthor"></p>
           <dl class="rows" id="rRows"></dl>
-          <p class="total"><span class="totalL">Итого</span><span id="rRub"></span><span class="usd" id="rUsd"></span></p>
+          <label class="opt"><input type="checkbox" id="duo"><span>Двухголосая озвучка<small>+30% к стоимости</small></span></label>
+          <p class="total" aria-live="polite"><span class="totalL">Итого</span><span id="rRub"></span><span class="usd" id="rUsd"></span></p>
           <div class="acts">
             <button class="btn" id="save">Скачать смету</button>
             <button class="btn sec" id="other">Другая книга</button>
@@ -73,12 +74,13 @@
         <tr><td>40–55%</td><td>+10%</td></tr>
         <tr><td>от 55%</td><td>+20%</td></tr>
       </table>
+      <p><b>Двухголосая озвучка</b> прибавляет к стоимости книги 30%. Её можно отметить в калькуляторе после загрузки файла.</p>
       <p class="muted">Итог округляется до 100 ₽ и до $5.</p>
     </div>
     <div class="card">
       <h2>Что входит в цену</h2>
       <ul class="ticks">
-        <li>Запись всей книги одним голосом с разными интонациями для персонажей</li>
+        <li>Запись всей книги одним голосом с разными интонациями для персонажей или двумя голосами, если вы выбрали двухголосую озвучку</li>
         <li>Чистка от шумов и монтаж без оговорок</li>
         <li>Файлы по главам или частям в mp3</li>
       </ul>
@@ -92,6 +94,6 @@
   <span class="links" id="footLinks"></span>
 </footer>
 
-<script type="module" src="js/app.js?v=9"></script>
+<script type="module" src="js/app.js?v=10"></script>
 </body>
 </html>
